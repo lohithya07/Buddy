@@ -1,0 +1,33 @@
+{
+  "name": "Budget Buddy",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "forwardPorts": [
+    5173,
+    8000
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "Budget Buddy app",
+      "visibility": "public",
+      "onAutoForward": "openPreview"
+    },
+    "8000": {
+      "label": "Budget Buddy API (docs at /docs)",
+      "visibility": "private",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}
